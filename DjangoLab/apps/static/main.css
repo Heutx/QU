@@ -1,0 +1,65 @@
+a.link_style {display: block; text-align: center; padding: 15px; font-size: 18px;}
+
+#link1 {
+    background-color: #a3f7b5;
+    color: red;
+}
+
+#link2 {
+    background-color: #595959;
+    color: yellow;
+}
+
+#link3 {
+    background-color: black;
+    color: white;
+}
+
+a.link_style:visited {
+    opacity: 0.8;
+}
+
+a.link_style:hover {
+    background-color: lightgray;
+    color: blue;
+}
+
+a.link_style:active {
+    background-color: darkgray;
+    color: green;
+}
+
+#h1_format {
+    background-color: #f3f3db;
+    color: green;
+    padding: 15px;
+}
+
+#h1_list {
+    background-color: #559699;
+    color: white;
+    padding: 15px;
+}
+
+#table1 {
+    margin: auto;
+    border: 1px solid black;
+    text-align: center;
+}
+
+#table1 th, #table1 td {
+    border: 1px solid black;
+    padding: 3px 6px;
+}
+
+#table2 {
+    margin: auto;
+    border-collapse: collapse;
+    text-align: center;
+    width: 75%;
+}
+
+#table2 th, #table2 td {
+    border: 1px solid black;
+    padding: 8px;
+}
