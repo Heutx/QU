@@ -4,19 +4,8 @@
 {% block title %} Book List {% endblock title %}
 
 {% block content %}
-    <h1>Search Results</h1>
-    {% if books %}
-        <ul>
-        {% for book in books %}
-            <li>
-                <strong>ID:</strong> {{ book.id }} <br>
-                <strong>Title:</strong> {{ book.title }} <br>
-                <strong>Author:</strong> {{ book.author }}
-            </li>
-            <hr>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>No books found matching your search.</p>
-    {% endif %}
+    {% for obj in books %}
+        ID: {{obj.id}}, Title: {{obj.title}}
+        <hr>
+    {% endfor %}
 {% endblock content %}
