@@ -1,0 +1,13 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %} Lab 8 - Books {% endblock title %}
+
+{% block content %}
+    {% for obj in books %}
+        ID: {{ obj.id }}, Title: {{ obj.title }}, Author: {{ obj.author }}, Price: {{ obj.price }}, Edition: {{ obj.edition }}
+        <hr>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+{% endblock content %}

@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %} Lab 8 - Aggregation {% endblock title %}
+
+{% block content %}
+    <h3>Books Statistics</h3>
+    <ul>
+        <li>Number of books: {{ stats.count }}</li>
+        <li>Total price: {{ stats.total }}</li>
+        <li>Average price: {{ stats.avg }}</li>
+        <li>Maximum price: {{ stats.max }}</li>
+        <li>Minimum price: {{ stats.min }}</li>
+    </ul>
+{% endblock content %}

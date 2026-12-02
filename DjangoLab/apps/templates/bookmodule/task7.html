@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+
+{% block title %} Lab 8 - Students per City {% endblock title %}
+
+{% block content %}
+    <h3>Number of Students in Each City</h3>
+    <ul>
+        {% for city in cities %}
+            <li>{{ city.city }}: {{ city.student_count }}</li>
+        {% empty %}
+            <li>No cities found.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}
