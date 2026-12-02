@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 - Task 5 {% endblock title %}
+{% block content %}
+    <h3>Publishers with Highly Rated Books (Rating >= 4)</h3>
+    {% for pub in publishers %}
+        <p><strong>{{ pub.name }}</strong> — Count: {{ pub.high_rated_count }} | Total Quantity: {{ pub.high_rated_qty|default:0 }}</p>
+        <ul>
+        {% for book in pub.high_rated_books %}
+            <li>{{ book.title }} (Rating: {{ book.rating }}, Quantity: {{ book.quantity }})</li>
+        {% empty %}
+            <li>No highly rated books.</li>
+        {% endfor %}
+        </ul>
+        <hr>
+    {% endfor %}
+{% endblock content %}

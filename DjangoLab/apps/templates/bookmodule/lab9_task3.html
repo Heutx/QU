@@ -1,0 +1,19 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 - Task 3 {% endblock title %}
+{% block content %}
+    <h3>Oldest Book per Publisher</h3>
+    <ul>
+    {% for pub in publishers %}
+        <li>
+            <strong>{{ pub.name }}:</strong>
+            {% if pub.oldest_book_title %}
+                {{ pub.oldest_book_title }} ({{ pub.oldest_book_date|date:"Y-m-d" }})
+            {% else %}
+                No books
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No publishers found.</li>
+    {% endfor %}
+    </ul>
+{% endblock content %}

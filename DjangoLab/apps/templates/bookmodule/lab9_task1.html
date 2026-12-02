@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 - Task 1 {% endblock title %}
+{% block content %}
+    <h3>Books Availability (Total Stock: {{ total_qty }})</h3>
+    {% for book in books %}
+        Title: {{ book.title }} | Quantity: {{ book.quantity }} | Availability: {{ book.availability|floatformat:2 }}%
+        <hr>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+{% endblock content %}

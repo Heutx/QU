@@ -1,0 +1,12 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 9 - Task 6 {% endblock title %}
+{% block content %}
+    <h3>Filtered Books Count per Publisher (Price > 50, 1 <= Quantity < 5)</h3>
+    <ul>
+    {% for pub in publishers %}
+        <li>{{ pub.name }}: {{ pub.filtered_books_count }}</li>
+    {% empty %}
+        <li>No publishers found.</li>
+    {% endfor %}
+    </ul>
+{% endblock content %}
