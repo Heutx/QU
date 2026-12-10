@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.db.models import Q, Count, Sum, Avg, Max, Min, F, FloatField, ExpressionWrapper, Subquery, OuterRef, Prefetch
 from .models import Book, Address, Student, Publisher, Author
+from .forms import BookForm
 
 def index(request):
     return render(request, "bookmodule/index.html")
@@ -134,3 +135,63 @@ def lab9_task6(request):
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+def lab9_part1_listbooks(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab9_part1_listbooks.html', {'books': books})
+
+def lab9_part1_addbook(request):
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        author = request.POST.get('author')
+        price = request.POST.get('price')
+        edition = request.POST.get('edition')
+        Book.objects.create(title=title, author=author, price=price, edition=edition)
+        return redirect('books.lab9_part1_listbooks')
+    return render(request, 'bookmodule/lab9_part1_addbook.html')
+
+def lab9_part1_editbook(request, id):
+    book = Book.objects.get(id=id)
+    if request.method == 'POST':
+        book.title = request.POST.get('title')
+        book.author = request.POST.get('author')
+        book.price = request.POST.get('price')
+        book.edition = request.POST.get('edition')
+        book.save()
+        return redirect('books.lab9_part1_listbooks')
+    return render(request, 'bookmodule/lab9_part1_editbook.html', {'book': book})
+
+def lab9_part1_deletebook(request, id):
+    book = Book.objects.get(id=id)
+    book.delete()
+    return redirect('books.lab9_part1_listbooks')
+
+def lab9_part2_listbooks(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab9_part2_listbooks.html', {'books': books})
+
+def lab9_part2_addbook(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab9_part2_listbooks')
+    else:
+        form = BookForm()
+    return render(request, 'bookmodule/lab9_part2_addbook.html', {'form': form})
+
+def lab9_part2_editbook(request, id):
+    book = Book.objects.get(id=id)
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+        if form.is_valid():
+            form.save()
+            return redirect('books.lab9_part2_listbooks')
+    else:
+        form = BookForm(instance=book)
+    return render(request, 'bookmodule/lab9_part2_editbook.html', {'form': form})
+
+def lab9_part2_deletebook(request, id):
+    book = Book.objects.get(id=id)
+    book.delete()
+    return redirect('books.lab9_part2_listbooks')

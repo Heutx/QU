@@ -9,14 +9,10 @@ class Author(models.Model):
     DOB = models.DateField(null=True)
 
 class Book(models.Model):
-    title = models.CharField(max_length=100)
+    title = models.CharField(max_length=50)
+    author = models.CharField(max_length=50)
     price = models.FloatField(default=0.0)
-    quantity = models.IntegerField(default=1)
-    pubdate = models.DateTimeField()
-    rating = models.SmallIntegerField(default=1)
-
-    publisher = models.ForeignKey(Publisher, null=True, on_delete=models.SET_NULL)
-    authors = models.ManyToManyField(Author)
+    edition = models.SmallIntegerField(default=1)
 
 class Address(models.Model):
     city = models.CharField(max_length=50)
