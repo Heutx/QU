@@ -1,0 +1,10 @@
+{% extends "layouts/base.html" %}
+{% block title %} Student2 Form {% endblock title %}
+{% block content %}
+    <h2>Student Form (Multiple Addresses)</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+{% endblock content %}

@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block title %} Lab 11 - Task 3 {% endblock title %}
+{% block content %}
+    <h2>Image Gallery</h2>
+    <a href="{% url 'books.lab11_t3_add' %}">Upload New Image</a>
+    <hr>
+    {% for item in items %}
+        <div>
+            <h4>{{ item.title }}</h4>
+            <img src="{{ item.image.url }}" width="250">
+        </div>
+        <hr>
+    {% empty %}
+        <p>No images uploaded yet.</p>
+    {% endfor %}
+{% endblock content %}
