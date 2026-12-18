@@ -17,6 +17,20 @@
 <body>
     
     {% include "includes/header.html" %}
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }} | <a href="{% url 'users.logout' %}">Logout</a></p>
+    {% else %}
+        <p><a href="{% url 'users.login' %}">Login</a> | <a href="{% url 'users.register' %}">Register</a></p>
+    {% endif %}
+
+    {% if messages %}
+        <ul>
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
  
     {% block content %} {% endblock content %}
  

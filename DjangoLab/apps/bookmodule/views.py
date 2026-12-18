@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Count, Sum, Avg, Max, Min, F, FloatField, ExpressionWrapper, Subquery, OuterRef, Prefetch
 from .models import Book, Address, Student, Publisher, Author, Address2, Student2, Gallery
 from .forms import BookForm, StudentForm, Student2Form, GalleryForm
@@ -196,10 +197,12 @@ def lab9_part2_deletebook(request, id):
     book.delete()
     return redirect('books.lab9_part2_listbooks')
 
+@login_required
 def lab11_t1_list(request):
     students = Student.objects.all()
     return render(request, 'bookmodule/lab11_t1_list.html', {'students': students})
 
+@login_required
 def lab11_t1_add(request):
     if request.method == 'POST':
         form = StudentForm(request.POST)
@@ -210,6 +213,7 @@ def lab11_t1_add(request):
         form = StudentForm()
     return render(request, 'bookmodule/lab11_t1_form.html', {'form': form})
 
+@login_required
 def lab11_t1_edit(request, id):
     student = Student.objects.get(id=id)
     if request.method == 'POST':
@@ -221,15 +225,18 @@ def lab11_t1_edit(request, id):
         form = StudentForm(instance=student)
     return render(request, 'bookmodule/lab11_t1_form.html', {'form': form})
 
+@login_required
 def lab11_t1_delete(request, id):
     student = Student.objects.get(id=id)
     student.delete()
     return redirect('books.lab11_t1_list')
 
+@login_required
 def lab11_t2_list(request):
     students = Student2.objects.all()
     return render(request, 'bookmodule/lab11_t2_list.html', {'students': students})
 
+@login_required
 def lab11_t2_add(request):
     if request.method == 'POST':
         form = Student2Form(request.POST)
@@ -240,6 +247,7 @@ def lab11_t2_add(request):
         form = Student2Form()
     return render(request, 'bookmodule/lab11_t2_form.html', {'form': form})
 
+@login_required
 def lab11_t2_edit(request, id):
     student = Student2.objects.get(id=id)
     if request.method == 'POST':
@@ -251,15 +259,18 @@ def lab11_t2_edit(request, id):
         form = Student2Form(instance=student)
     return render(request, 'bookmodule/lab11_t2_form.html', {'form': form})
 
+@login_required
 def lab11_t2_delete(request, id):
     student = Student2.objects.get(id=id)
     student.delete()
     return redirect('books.lab11_t2_list')
 
+@login_required
 def lab11_t3_list(request):
     items = Gallery.objects.all()
     return render(request, 'bookmodule/lab11_t3_list.html', {'items': items})
 
+@login_required
 def lab11_t3_add(request):
     if request.method == 'POST':
         form = GalleryForm(request.POST, request.FILES)
